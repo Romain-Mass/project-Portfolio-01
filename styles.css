@@ -1,0 +1,88 @@
+body {
+  background-color: palegoldenrod;
+}
+
+li {
+  display: none;
+}
+
+.cars {
+  display: block;
+}
+
+.back {
+  background-color: rgb(65, 68, 86);
+  height: 6px;
+  width: 95%;
+  padding: 2px;
+  border-radius: 10px;
+}
+
+.pourcents1 {
+  background-color: lime;
+  height: 6px;
+  width: 100%;
+  border-radius: 10px;
+}
+
+.pourcents2 {
+  background-color: lime;
+  height: 6px;
+  width: 100%;
+  border-radius: 10px;
+}
+
+.pourcents3 {
+  background-color: rgb(255, 183, 0);
+  height: 6px;
+  width: 70%;
+  border-radius: 10px;
+}
+
+.pourcents4 {
+  background-color: red;
+  height: 6px;
+  width: 0.5%;
+  border-radius: 10px;
+}
+
+.pourcents5 {
+  background-color: rgb(255, 183, 0);
+  height: 6px;
+  width: 45%;
+  border-radius: 10px;
+}
+
+.pourcents6 {
+  background-color: rgb(255, 183, 0);
+  height: 6px;
+  width: 0.5%;
+  border-radius: 10px;
+}
+
+.en-cours {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+article {
+  background-color: white;
+  border-radius: 8px;
+}
+
+article > .texts {
+  padding: 10px;
+}
+
+.en-cours > article > img {
+  max-width: 100%;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+}
+
+.fini > article > img {
+  max-width: 100%;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+}

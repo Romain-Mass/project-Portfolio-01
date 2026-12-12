@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio Romain Masson</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script>
+      const MAX_TENTATIVES = 10;
+      const DELAI_MS = 500;
+      const DELAI_MAX_MS = 3000;
+
+      document.addEventListener(
+        'error',
+        (event) => {
+          const img = event.target;
+          if (!(img instanceof HTMLImageElement)) return;
+          if (img.dataset.noRetry === '1') return;
+
+          const tentatives = Number(img.dataset.retry || 0);
+
+          if (!img.dataset.originalSrc) {
+            const src = img.getAttribute('src');
+            if (!src || src.startsWith('data:')) return;
+            img.dataset.originalSrc = src;
+          }
+
+          if (tentatives >= MAX_TENTATIVES) {
+            img.dataset.noRetry = '1';
+            console.warn(
+              'Image impossible à charger :',
+              img.dataset.originalSrc || img.src,
+            );
+            return;
+          }
+
+          img.dataset.retry = tentatives + 1;
+          const delai = Math.min(DELAI_MS * (tentatives + 1), DELAI_MAX_MS);
+
+          setTimeout(() => {
+            const url = img.dataset.originalSrc;
+            const separateur = url.includes('?') ? '&' : '?';
+            img.src = `${url}${separateur}retry=${img.dataset.retry}`;
+          }, delai);
+        },
+        true,
+      );
+    </script>
+  </head>
+  <body>
+    <header>
+      <h2>Romain Masson</h2>
+      <h1>Étudiant en informatique</h1>
+      <nav>
+        <ul class="nav">
+          <li><a href="index.html">Features</a></li>
+          <li><a href="pages/blog.html">Blog</a></li>
+          <li><a href="pages/contact.html">Contact</a></li>
+        </ul>
+        <svg
+          class="burger"
+          width="28"
+          height="17"
+          viewBox="0 0 28 17"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <rect width="28" height="3" fill="white" />
+          <rect y="7" width="28" height="3" fill="white" />
+          <rect y="14" width="28" height="3" fill="white" />
+        </svg>
+      </nav>
+    </header>
+    <main>
+      <section class="propos">
+        <h2>À propos</h2>
+        <section class="propos-cards">
+          <div class="cards card1">
+            <h4>Qui suis-je ?</h4>
+            <p>Je m'appel Romain Masson, je suis étudiant en informatique</p>
+          </div>
+          <div class="cards card2">
+            <h4>Ce que j'apprends</h4>
+            <p>
+              J'apprend à coder des sites webs, à gérer un projet sur un temps
+              limité.
+            </p>
+          </div>
+          <div class="cards card3">
+            <h4>Mes motivations</h4>
+            <p class="long-text1">
+              L'informatique est le futur. Malgré les IA d'aujourd'hui, nous
+              avons tous besoin de personnes qui comprennent ce qu'il faut
+              faire. Tout le monde pense que les intelligences artificielles
+              vont remplacer tous les emplois créés par l'homme, mais ces outils
+              restent conçus et dirigés par des humains. C'est pour cela que je
+              me forme, avec comme objectif de devenir créateur de jeux vidéo.
+            </p>
+          </div>
+        </section>
+      </section>
+      <section class="compet">
+        <h3>Compétences</h3>
+        <div class="competences">
+          <div class="compets comp5">
+            <p>AI</p>
+            <div class="back">
+              <div class="pourcents5"></div>
+            </div>
+          </div>
+          <div class="compets comp1">
+            <p>HTML</p>
+            <div class="back">
+              <div class="pourcents1"></div>
+            </div>
+          </div>
+          <div class="compets comp2">
+            <p>CSS</p>
+            <div class="back">
+              <div class="pourcents2"></div>
+            </div>
+          </div>
+          <div class="compets comp3">
+            <p>JavaScript</p>
+            <div class="back">
+              <div class="pourcents3"></div>
+            </div>
+          </div>
+          <div class="compets comp4">
+            <p>PhP</p>
+            <div class="back">
+              <div class="pourcents4"></div>
+            </div>
+          </div>
+          <div class="compets comp6">
+            <p>React</p>
+            <div class="back">
+              <div class="pourcents6"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="projects">
+        <h2>Mes projets</h2>
+        <section class="en-cours">
+          <h3>En cours</h3>
+          <article>
+            <img src="assets/BookMarks.png" alt="projet BookMarks" />
+            <div class="texts">
+              <h4>Projet BookMarks</h4>
+              <p>
+                Ce projet consiste à apprendre a gérer ses tâches pour la
+                création de chaque parties du projet.
+              </p>
+              <div class="dates">
+                <p>Début : <span class="date1">03/12/26</span></p>
+                <p>Fin : <span class="date2">Indéfini</span></p>
+              </div>
+            </div>
+          </article>
+        </section>
+        <section class="fini">
+          <h3>Terminer</h3>
+          <article>
+            <img src="assets/E-commerce.png" alt="projet shopping en ligne" />
+            <div class="texts">
+              <h4>Projet E-commerce Shopping</h4>
+              <p>Ce projet m'a aider à apprendre ce qu'est une API.</p>
+              <div class="dates">
+                <p>Début : <span class="date1">13/11/26</span></p>
+                <p>Fin : <span class="date2">Indéfini</span></p>
+              </div>
+            </div>
+          </article>
+        </section>
+      </section>
+    </main>
+    <footer></footer>
+  </body>
+</html>
