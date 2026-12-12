@@ -1,13 +1,61 @@
+:root {
+  --couleur-principal: #0b1120;
+  --couleur-secondaire: #131f35;
+  --couleur-important: #38bdf8;
+  --couleur-details: #06b6d4;
+  --couleur-text: #e2e8f0;
+}
+
 body {
-  background-color: palegoldenrod;
+  background-color: #0b1120;
+  color: var(--couleur-text);
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 li {
   display: none;
 }
 
+.nav > li > a {
+  list-style: none;
+  text-decoration: none;
+  color: var(--couleur-text);
+}
+
+nav > .nav > li > a::hover {
+  color: blue;
+}
+
 .cars {
   display: block;
+}
+
+.propos-cards {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 30px;
+  padding: 25px;
+}
+
+.card-head {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.cards {
+  background-color: white;
+  border-radius: 8px;
+  padding: 10px;
+  box-shadow: 1px 3px 1px 1px;
+  background-color: var(--couleur-secondaire);
+  color: var(--couleur-text);
 }
 
 .back {
@@ -60,14 +108,15 @@ li {
   border-radius: 10px;
 }
 
-.en-cours {
+.en-courses {
   display: flex;
   flex-direction: column;
   gap: 30px;
 }
 
 article {
-  background-color: white;
+  background-color: var(--couleur-secondaire);
+  color: var(--couleur-text);
   border-radius: 8px;
 }
 
@@ -75,14 +124,68 @@ article > .texts {
   padding: 10px;
 }
 
-.en-cours > article > img {
+article > img {
   max-width: 100%;
   border-top-left-radius: 8px;
   border-top-right-radius: 8px;
 }
 
-.fini > article > img {
-  max-width: 100%;
-  border-top-left-radius: 8px;
-  border-top-right-radius: 8px;
+.text-head {
+  display: flex;
+  justify-content: space-between;
+}
+
+.perso {
+  align-self: anchor-center;
+  width: 40%;
+}
+
+.tag-project {
+  background-color: var(--couleur-important);
+  color: var(--couleur-secondaire);
+  border: 1px solid var(--couleur-secondaire);
+  width: max-content;
+  padding: 6px 13px;
+  border-radius: 99999px;
+}
+
+.finish {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.nav {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+}
+
+@media screen and (min-width: 768px) {
+  .card-head {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .bottom {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .en-courses,
+  .finish {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+  }
+
+  .burger {
+    display: none;
+  }
+
+  li {
+    display: flex;
+  }
 }
