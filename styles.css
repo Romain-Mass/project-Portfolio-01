@@ -1,6 +1,7 @@
 :root {
   --couleur-principal: #0b1120;
   --couleur-secondaire: #131f35;
+  --couleur-trial: #8a9ec3;
   --couleur-important: #38bdf8;
   --couleur-details: #06b6d4;
   --couleur-text: #e2e8f0;
@@ -36,9 +37,12 @@ nav > .nav > li > a::hover {
 }
 
 .propos-cards {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  display: grid;
+  grid-template-rows: 1fr 1fr 1fr;
+  grid-template-areas:
+    'a'
+    'b'
+    'c';
   gap: 30px;
   padding: 25px;
 }
@@ -53,9 +57,21 @@ nav > .nav > li > a::hover {
   background-color: white;
   border-radius: 8px;
   padding: 10px;
-  box-shadow: 1px 3px 1px 1px;
+  box-shadow: 1px 1px 10px -2px var(--couleur-trial);
   background-color: var(--couleur-secondaire);
   color: var(--couleur-text);
+}
+
+.card1 {
+  grid-area: a;
+}
+
+.card2 {
+  grid-area: b;
+}
+
+.card3 {
+  grid-area: c;
 }
 
 .back {
@@ -102,7 +118,7 @@ nav > .nav > li > a::hover {
 }
 
 .pourcents6 {
-  background-color: rgb(255, 183, 0);
+  background-color: red;
   height: 6px;
   width: 0.5%;
   border-radius: 10px;
@@ -115,6 +131,7 @@ nav > .nav > li > a::hover {
 }
 
 article {
+  box-shadow: 1px 1px 10px -2px var(--couleur-trial);
   background-color: var(--couleur-secondaire);
   color: var(--couleur-text);
   border-radius: 8px;
@@ -161,17 +178,23 @@ article > img {
   gap: 20px;
 }
 
-@media screen and (min-width: 768px) {
-  .card-head {
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-  }
+footer > .contact > p > span > a {
+  text-decoration: none;
+  color: var(--couleur-text);
+}
 
-  .bottom {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+footer > .contact > p > a {
+  text-decoration: none;
+  color: var(--couleur-text);
+}
+
+@media screen and (min-width: 768px) {
+  .propos-cards {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    grid-template-areas:
+      'a b'
+      'c';
   }
 
   .en-courses,
@@ -187,5 +210,13 @@ article > img {
 
   li {
     display: flex;
+  }
+}
+
+@media screen and (min-width: 1000px) {
+  .propos-cards {
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 1fr;
+    grid-template-areas: 'a b c';
   }
 }
