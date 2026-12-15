@@ -106,7 +106,7 @@ nav > .nav > li > a::hover {
 .pourcents4 {
   background-color: red;
   height: 6px;
-  width: 0.5%;
+  width: 1.2%;
   border-radius: 10px;
 }
 
@@ -121,6 +121,13 @@ nav > .nav > li > a::hover {
   background-color: red;
   height: 6px;
   width: 0.5%;
+  border-radius: 10px;
+}
+
+.pourcents7 {
+  background-color: red;
+  height: 6px;
+  width: 15%;
   border-radius: 10px;
 }
 
