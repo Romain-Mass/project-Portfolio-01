@@ -7,9 +7,19 @@
   --couleur-text: #e2e8f0;
 }
 
+* {
+  font-family: 'Figtree';
+  padding: 4px;
+  margin: 0;
+  box-sizing: border-box;
+}
+
 body {
   background-color: #0b1120;
   color: var(--couleur-text);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
 header {
@@ -82,21 +92,21 @@ nav > .nav > li > a::hover {
   border-radius: 10px;
 }
 
-.pourcents1 {
+.competences > .competences01 > div > .back > .pourcents1 {
   background-color: lime;
   height: 6px;
   width: 100%;
   border-radius: 10px;
 }
 
-.pourcents2 {
+.competences > .competences02 > div > .back > .pourcents2 {
   background-color: lime;
   height: 6px;
   width: 100%;
   border-radius: 10px;
 }
 
-.pourcents3 {
+.competences > .competences02 > div > .back > .pourcents3 {
   background-color: rgb(255, 183, 0);
   height: 6px;
   width: 70%;
@@ -110,10 +120,10 @@ nav > .nav > li > a::hover {
   border-radius: 10px;
 }
 
-.pourcents5 {
+.competences > .competences01 > div > .back > .pourcents5 {
   background-color: rgb(255, 183, 0);
   height: 6px;
-  width: 45%;
+  width: 55%;
   border-radius: 10px;
 }
 
@@ -125,9 +135,9 @@ nav > .nav > li > a::hover {
 }
 
 .pourcents7 {
-  background-color: red;
+  background-color: rgb(255, 183, 0);
   height: 6px;
-  width: 15%;
+  width: 25%;
   border-radius: 10px;
 }
 
@@ -135,6 +145,18 @@ nav > .nav > li > a::hover {
   display: flex;
   flex-direction: column;
   gap: 30px;
+}
+
+.competences > .competences01 > .compets {
+  width: 50%;
+}
+
+.competences > .competences02 > .compets {
+  width: 50%;
+}
+
+.competences > .competences03 > .compets {
+  width: 50%;
 }
 
 article {
@@ -218,6 +240,43 @@ footer > .contact > p > a {
   li {
     display: flex;
   }
+
+  .en-courses > article {
+    width: 50%;
+  }
+
+  .finish > article {
+    width: 50%;
+  }
+
+  .competences {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .competences > .competences01 {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+  }
+
+  .competences > .competences02 {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+  }
+
+  .competences > .competences03 {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+  }
+
+  .competences > .comp7 {
+    width: 100%;
+    align-self: center;
+  }
 }
 
 @media screen and (min-width: 1000px) {
@@ -225,5 +284,13 @@ footer > .contact > p > a {
     grid-template-columns: 1fr 1fr 1fr;
     grid-template-rows: 1fr;
     grid-template-areas: 'a b c';
+  }
+
+  .en-courses > article {
+    width: 35%;
+  }
+
+  .finish > article {
+    width: 35%;
   }
 }
