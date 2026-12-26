@@ -148,15 +148,15 @@ nav > .nav > li > a::hover {
 }
 
 .competences > .competences01 > .compets {
-  width: 50%;
+  width: 100%;
 }
 
 .competences > .competences02 > .compets {
-  width: 50%;
+  width: 100%;
 }
 
 .competences > .competences03 > .compets {
-  width: 50%;
+  width: 100%;
 }
 
 article {
