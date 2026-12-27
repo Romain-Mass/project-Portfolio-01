@@ -247,6 +247,25 @@ article > img {
   border-top-right-radius: 8px;
 }
 
+.links {
+  display: flex;
+  gap: 30px;
+}
+
+article > .texts > .links a:hover {
+  color: var(--couleur-important);
+}
+
+article > .texts > .links > a {
+  color: white;
+  text-decoration: none;
+}
+
+article > .texts > .back > .progression1 {
+  background-color: rgb(255, 183, 0);
+  width: 55%;
+}
+
 .text-head {
   display: flex;
   justify-content: space-between;
