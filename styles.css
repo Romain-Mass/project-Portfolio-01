@@ -1,34 +1,50 @@
 :root {
   --couleur-principal: #0b1120;
   --couleur-secondaire: #131f35;
-  --couleur-trial: #8a9ec3;
+  --couleur-tertiaire: #8a9ec3;
   --couleur-important: #38bdf8;
   --couleur-details: #06b6d4;
   --couleur-text: #e2e8f0;
+  --padding-base: 25px;
 }
 
 * {
   font-family: 'Figtree';
-  padding: 4px;
   margin: 0;
   box-sizing: border-box;
 }
 
 body {
-  background-color: #0b1120;
+  background-color: var(--couleur-principal);
   color: var(--couleur-text);
   display: flex;
   flex-direction: column;
   gap: 20px;
 }
 
+main {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ---------- Header ---------- */
+
+h1 {
+  justify-self: center;
+  width: 55%;
+}
+
 header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  padding: 15px var(--padding-base);
 }
 
-li {
+.nav > li {
   display: none;
 }
 
@@ -36,14 +52,25 @@ li {
   list-style: none;
   text-decoration: none;
   color: var(--couleur-text);
+  transition: color 0.2s ease;
 }
 
-nav > .nav > li > a::hover {
-  color: blue;
+.nav > li > a:hover {
+  color: var(--couleur-important);
 }
 
-.cars {
-  display: block;
+.nav {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+}
+
+/* ---------- Sections principales ---------- */
+
+.propos,
+.compet,
+.projects {
+  padding: 0 var(--padding-base);
 }
 
 .propos-cards {
@@ -54,22 +81,21 @@ nav > .nav > li > a::hover {
     'b'
     'c';
   gap: 30px;
-  padding: 25px;
+  padding: var(--padding-base) 0;
 }
 
-.card-head {
-  display: flex;
-  flex-direction: column;
-  gap: 30px;
-}
+/* ---------- Cartes "À propos" ---------- */
 
 .cards {
-  background-color: white;
-  border-radius: 8px;
-  padding: 10px;
-  box-shadow: 1px 1px 10px -2px var(--couleur-trial);
   background-color: var(--couleur-secondaire);
   color: var(--couleur-text);
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 1px 1px 10px -2px var(--couleur-tertiaire);
+}
+
+.cards h4 {
+  margin-bottom: 10px;
 }
 
 .card1 {
@@ -84,90 +110,135 @@ nav > .nav > li > a::hover {
   grid-area: c;
 }
 
+/* ---------- Compétences ---------- */
+
+.competences {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.competences01,
+.competences02,
+.competences03 {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.competences01 > .compets,
+.competences02 > .compets,
+.competences03 > .compets,
+.competences > .comp7 {
+  padding: 5px;
+}
+
+.competences01 > .compets,
+.competences02 > .compets,
+.competences03 > .compets {
+  width: 100%;
+}
+
+.competences > .comp7 {
+  width: 100%;
+  align-self: center;
+}
+
+.competences > .compets > p {
+  margin-bottom: 10px;
+}
+
 .back {
   background-color: rgb(65, 68, 86);
   height: 6px;
-  width: 95%;
+  width: 100%;
   padding: 2px;
   border-radius: 10px;
 }
 
-.competences > .competences01 > div > .back > .pourcents1 {
-  background-color: lime;
+.back > div {
   height: 6px;
-  width: 100%;
   border-radius: 10px;
 }
 
-.competences > .competences02 > div > .back > .pourcents2 {
+/* Couleurs des barres */
+.pourcents1,
+.pourcents2 {
   background-color: lime;
-  height: 6px;
-  width: 100%;
-  border-radius: 10px;
 }
 
-.competences > .competences02 > div > .back > .pourcents3 {
+.pourcents3,
+.pourcents5,
+.pourcents7 {
   background-color: rgb(255, 183, 0);
-  height: 6px;
+}
+
+.pourcents4,
+.pourcents6 {
+  background-color: red;
+}
+
+/* Largeurs des barres */
+.pourcents1 {
+  width: 100%;
+}
+
+.pourcents2 {
+  width: 100%;
+}
+
+.pourcents3 {
   width: 70%;
-  border-radius: 10px;
 }
 
 .pourcents4 {
-  background-color: red;
-  height: 6px;
   width: 1.2%;
-  border-radius: 10px;
 }
 
-.competences > .competences01 > div > .back > .pourcents5 {
-  background-color: rgb(255, 183, 0);
-  height: 6px;
+.pourcents5 {
   width: 55%;
-  border-radius: 10px;
 }
 
 .pourcents6 {
-  background-color: red;
-  height: 6px;
   width: 0.5%;
-  border-radius: 10px;
 }
 
 .pourcents7 {
-  background-color: rgb(255, 183, 0);
-  height: 6px;
   width: 25%;
-  border-radius: 10px;
 }
 
-.en-courses {
+.compet {
+  width: 100%;
+}
+
+/* ---------- Projets ---------- */
+
+.projects {
   display: flex;
   flex-direction: column;
-  gap: 30px;
+  gap: 20px;
 }
 
-.competences > .competences01 > .compets {
-  width: 100%;
-}
-
-.competences > .competences02 > .compets {
-  width: 100%;
-}
-
-.competences > .competences03 > .compets {
-  width: 100%;
+.projects > .en-cours,
+.fini {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 article {
-  box-shadow: 1px 1px 10px -2px var(--couleur-trial);
+  box-shadow: 1px 1px 10px -2px var(--couleur-tertiaire);
   background-color: var(--couleur-secondaire);
   color: var(--couleur-text);
   border-radius: 8px;
 }
 
 article > .texts {
-  padding: 10px;
+  padding: 15px;
+}
+
+.texts p {
+  margin: 10px 0;
 }
 
 article > img {
@@ -181,9 +252,11 @@ article > img {
   justify-content: space-between;
 }
 
-.perso {
-  align-self: anchor-center;
-  width: 40%;
+.dates {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 15px;
 }
 
 .tag-project {
@@ -195,27 +268,43 @@ article > img {
   border-radius: 99999px;
 }
 
-.finish {
-  display: flex;
-  flex-direction: column;
-  gap: 30px;
+.perso {
+  align-self: center;
 }
 
-.nav {
+/* ---------- Footer ---------- */
+
+footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  background-color: var(--couleur-secondaire);
+  border-top: 1px solid var(--couleur-tertiaire);
+  padding: 30px var(--padding-base);
+  text-align: center;
+}
+
+footer > .contact ul {
+  list-style: none;
   display: flex;
   flex-direction: row;
+  flex-wrap: wrap;
   gap: 20px;
 }
 
-footer > .contact > p > span > a {
+footer > .contact a {
   text-decoration: none;
   color: var(--couleur-text);
+  padding: 5px 10px;
+  transition: color 0.2s ease;
 }
 
-footer > .contact > p > a {
-  text-decoration: none;
-  color: var(--couleur-text);
+footer > .contact a:hover {
+  color: var(--couleur-important);
 }
+
+/* ---------- Responsive ---------- */
 
 @media screen and (min-width: 768px) {
   .propos-cards {
@@ -226,6 +315,14 @@ footer > .contact > p > a {
       'c';
   }
 
+  .burger {
+    display: none;
+  }
+
+  .nav > li {
+    display: flex;
+  }
+
   .en-courses,
   .finish {
     display: flex;
@@ -233,49 +330,17 @@ footer > .contact > p > a {
     gap: 20px;
   }
 
-  .burger {
-    display: none;
-  }
-
-  li {
-    display: flex;
-  }
-
-  .en-courses > article {
-    width: 50%;
-  }
-
+  .en-courses > article,
   .finish > article {
     width: 50%;
   }
 
-  .competences {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
-
-  .competences > .competences01 {
+  .competences01,
+  .competences02,
+  .competences03 {
     display: flex;
     flex-direction: row;
     gap: 20px;
-  }
-
-  .competences > .competences02 {
-    display: flex;
-    flex-direction: row;
-    gap: 20px;
-  }
-
-  .competences > .competences03 {
-    display: flex;
-    flex-direction: row;
-    gap: 20px;
-  }
-
-  .competences > .comp7 {
-    width: 100%;
-    align-self: center;
   }
 }
 
@@ -286,10 +351,7 @@ footer > .contact > p > a {
     grid-template-areas: 'a b c';
   }
 
-  .en-courses > article {
-    width: 35%;
-  }
-
+  .en-courses > article,
   .finish > article {
     width: 35%;
   }
