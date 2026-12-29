@@ -261,9 +261,30 @@ article > .texts > .links > a {
   text-decoration: none;
 }
 
+article > .texts > .back {
+  margin-top: 20px;
+}
+
 article > .texts > .back > .progression1 {
   background-color: rgb(255, 183, 0);
   width: 45%;
+}
+
+article > .texts > .back > .progression2 {
+  background-color: rgb(255, 183, 0);
+  width: 35%;
+}
+
+.en-courses {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.finish {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
 }
 
 .text-head {
